@@ -1,149 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rwanda Knowledge Hub</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #222;
-    }
-    header {
-      background: #075b46;
-      color: white;
-      padding: 25px 15px;
-      text-align: center;
-    }
-    nav {
-      background: #063d32;
-      padding: 12px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 8px;
-      display: inline-block;
-    }
-    .hero {
-      text-align: center;
-      padding: 45px 15px;
-      background: #e2f1eb;
-    }
-    .hero h2 { color: #075b46; }
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 20px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px #ddd;
-    }
-    .card h3 { color: #075b46; }
-    footer {
-      background: #063d32;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      margin-top: 30px;
-    }
-    button {
-      background: #075b46;
-      color: white;
-      border: 0;
-      padding: 10px 18px;
-      border-radius: 5px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rwanda Knowledge Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #222;
+}
+
+header {
+  background: #075b46;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.language {
+  background: #063d32;
+  text-align: center;
+  padding: 12px;
+}
+
+.language button {
+  margin: 5px;
+  background: white;
+  color: #075b46;
+  border: 1px solid white;
+  padding: 9px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.language button:hover,
+.language button.active {
+  background: #e2f1eb;
+}
+
+nav {
+  background: #063d32;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  display: inline-block;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: #e2f1eb;
+}
+
+.hero h2 {
+  color: #075b46;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+.card h3 {
+  color: #075b46;
+}
+
+.card h4 {
+  color: #063d32;
+}
+
+footer {
+  background: #063d32;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  nav a {
+    margin: 6px;
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header>
   <h1>Rwanda Knowledge Hub</h1>
-  <p>Learn, Discover and Grow</p>
+  <p id="tagline">Learn, Discover and Grow</p>
 </header>
 
+<div class="language">
+  <button class="active" data-lang="en">English</button>
+  <button data-lang="rw">Ikinyarwanda</button>
+  <button data-lang="fr">Français</button>
+</div>
+
 <nav>
-  <a href="#home">Home</a>
-  <a href="#education">Education</a>
-  <a href="#languages">Languages</a>
-  <a href="#scholarships">Scholarships</a>
-  <a href="#jobs">Jobs</a>
-  <a href="#technology">Technology</a>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#education" data-i18n="navEducation">Education</a>
+  <a href="#languages" data-i18n="navLanguages">Languages</a>
+  <a href="#scholarships" data-i18n="navScholarships">Scholarships</a>
+  <a href="#jobs" data-i18n="navJobs">Jobs</a>
+  <a href="#technology" data-i18n="navTechnology">Technology</a>
 </nav>
 
 <section class="hero" id="home">
-  <h2>Welcome to Rwanda Knowledge Hub</h2>
-  <p>Your platform for education, opportunities and knowledge.</p>
-  <p>Learn in English, Kinyarwanda and French.</p>
+  <h2 data-i18n="welcome">Welcome to Rwanda Knowledge Hub</h2>
+  <p data-i18n="intro">Your platform for education, opportunities and knowledge.</p>
+  <p data-i18n="languageIntro">Learn in English, Kinyarwanda and French.</p>
 </section>
 
 <main class="container">
-  <h2>Explore Our Categories</h2>
+
+  <h2 data-i18n="explore">Explore Our Categories</h2>
 
   <div class="grid">
+
     <section class="card" id="education">
-  <h3>Education</h3>
-  <p>Learning resources for students and teachers in Rwanda.</p>
+      <h3 data-i18n="educationTitle">Education</h3>
+      <p data-i18n="educationDesc">Learning resources for students and teachers in Rwanda.</p>
 
-  <h4>Nursery Education</h4>
-  <p>Lessons and activities for young children.</p>
+      <h4 data-i18n="nursery">Nursery Education</h4>
+      <p data-i18n="nurseryDesc">Lessons and activities for young children.</p>
 
-  <h4>Primary Education (P1–P6)</h4>
-  <p>Lessons, exercises and examinations.</p>
+      <h4 data-i18n="primary">Primary Education (P1–P6)</h4>
+      <p data-i18n="primaryDesc">Lessons, exercises and examinations.</p>
 
-  <h4>Secondary Education (S1–S6)</h4>
-  <p>Learning materials and revision exercises.</p>
+      <h4 data-i18n="secondary">Secondary Education (S1–S6)</h4>
+      <p data-i18n="secondaryDesc">Learning materials and revision exercises.</p>
 
-  <h4>Teachers' Resources</h4>
-  <p>Lesson plans and teaching materials.</p>
+      <h4 data-i18n="teachers">Teachers' Resources</h4>
+      <p data-i18n="teachersDesc">Lesson plans and teaching materials.</p>
 
-  <h4>Examinations</h4>
-  <p>Practice tests and revision papers.</p>
+      <h4 data-i18n="examinations">Examinations</h4>
+      <p data-i18n="examinationsDesc">Practice tests and revision papers.</p>
     </section>
 
     <section class="card" id="languages">
-      <h3>Language Learning</h3>
-      <p>Improve your English, Kinyarwanda and French.</p>
+      <h3 data-i18n="languagesTitle">Language Learning</h3>
+      <p data-i18n="languagesDesc">Improve your English, Kinyarwanda and French.</p>
     </section>
 
     <section class="card" id="scholarships">
-      <h3>Scholarships</h3>
-      <p>Discover scholarship and study opportunities.</p>
+      <h3 data-i18n="scholarshipsTitle">Scholarships</h3>
+      <p data-i18n="scholarshipsDesc">Discover scholarship and study opportunities.</p>
     </section>
 
     <section class="card" id="jobs">
-      <h3>Jobs and Careers</h3>
-      <p>Explore job opportunities and career guidance.</p>
+      <h3 data-i18n="jobsTitle">Jobs and Careers</h3>
+      <p data-i18n="jobsDesc">Explore job opportunities and career guidance.</p>
     </section>
 
     <section class="card" id="technology">
-      <h3>Technology</h3>
-      <p>Learn about digital skills and technology.</p>
+      <h3 data-i18n="technologyTitle">Technology</h3>
+      <p data-i18n="technologyDesc">Learn about digital skills and technology.</p>
     </section>
 
     <section class="card">
-      <h3>General Knowledge</h3>
-      <p>Discover useful information about Rwanda and the world.</p>
+      <h3 data-i18n="generalTitle">General Knowledge</h3>
+      <p data-i18n="generalDesc">Discover useful information about Rwanda and the world.</p>
     </section>
+
   </div>
 </main>
 
 <footer>
   <p>Rwanda Knowledge Hub</p>
-  <p>Knowledge for Everyone</p>
+  <p data-i18n="footerText">Knowledge for Everyone</p>
 </footer>
 
+<script>
+const translations = {
+
+en: {
+tagline: "Learn, Discover and Grow",
+navHome: "Home",
+navEducation: "Education",
+navLanguages: "Languages",
+navScholarships: "Scholarships",
+navJobs: "Jobs",
+navTechnology: "Technology",
+welcome: "Welcome to Rwanda Knowledge Hub",
+intro: "Your platform for education, opportunities and knowledge.",
+languageIntro: "Learn in English, Kinyarwanda and French.",
+explore: "Explore Our Categories",
+educationTitle: "Education",
+educationDesc: "Learning resources for students and teachers in Rwanda.",
+nursery: "Nursery Education",
+nurseryDesc: "Lessons and activities for young children.",
+primary: "Primary Education (P1–P6)",
+primaryDesc: "Lessons, exercises and examinations.",
+secondary: "Secondary Education (S1–S6)",
+secondaryDesc: "Learning materials and revision exercises.",
+teachers: "Teachers' Resources",
+teachersDesc: "Lesson plans and teaching materials.",
+examinations: "Examinations",
+examinationsDesc: "Practice tests and revision papers.",
+languagesTitle: "Language Learning",
+languagesDesc: "Improve your English, Kinyarwanda and French.",
+scholarshipsTitle: "Scholarships",
+scholarshipsDesc: "Discover scholarship and study opportunities.",
+jobsTitle: "Jobs and Careers",
+jobsDesc: "Explore job opportunities and career guidance.",
+technologyTitle: "Technology",
+technologyDesc: "Learn about digital skills and technology.",
+generalTitle: "General Knowledge",
+generalDesc: "Discover useful information about Rwanda and the world.",
+footerText: "Knowledge for Everyone"
+},
+
+rw: {
+tagline: "Iga, Menya kandi Utere Imbere",
+navHome: "Ahabanza",
+navEducation: "Uburezi",
+navLanguages: "Indimi",
+navScholarships: "Buruse",
+navJobs: "Akazi",
+navTechnology: "Ikoranabuhanga",
+welcome: "Murakaza neza kuri Rwanda Knowledge Hub",
+intro: "Urubuga rugufasha mu burezi, amahirwe n'ubumenyi.",
+languageIntro: "Wige Icyongereza, Ikinyarwanda n'Igifaransa.",
+explore: "Menya Ibyiciro Byacu",
+educationTitle: "Uburezi",
+educationDesc: "Ibikoresho byo kwiga bifasha abanyeshuri n'abarimu mu Rwanda.",
+nursery: "Amashuri y'Inshuke",
+nurseryDesc: "Amasomo n'ibikorwa bifasha abana bato kwiga.",
+primary: "Amashuri Abanza (P1–P6)",
+primaryDesc: "Amasomo, imyitozo n'ibizamini.",
+secondary: "Amashuri Yisumbuye (S1–S6)",
+secondaryDesc: "Ibikoresho byo kwiga n'imyitozo yo kwisubiramo.",
+teachers: "Ibikoresho by'Abarimu",
+teachersDesc: "Imitegurire y'amasomo n'ibikoresho byifashishwa mu kwigisha.",
+examinations: "Ibizamini",
+examinationsDesc: "Ibizamini by'imyitozo n'impapuro zo kwisubiramo.",
+languagesTitle: "Kwiga Indimi",
+languagesDesc: "Ongera ubumenyi bwawe mu Cyongereza, Ikinyarwanda n'Igifaransa.",
+scholarshipsTitle: "Buruse",
+scholarshipsDesc: "Menya amahirwe ya buruse n'ayo gukomeza amashuri.",
+jobsTitle: "Akazi n'Umwuga",
+jobsDesc: "Shakisha amahirwe y'akazi n'inama zigufasha mu mwuga.",
+technologyTitle: "Ikoranabuhanga",
+technologyDesc: "Menya ubumenyi bw'ikoranabuhanga n'ikoreshwa rya mudasobwa.",
+generalTitle: "Ubumenyi Rusange",
+generalDesc: "Menya amakuru y'ingirakamaro ku Rwanda no ku isi.",
+footerText: "Ubumenyi kuri Bose"
+},
+
+fr: {
+tagline: "Apprendre, Découvrir et Progresser",
+navHome: "Accueil",
+navEducation: "Éducation",
+navLanguages: "Langues",
+navScholarships: "Bourses",
+navJobs: "Emplois",
+navTechnology: "Technologie",
+welcome: "Bienvenue sur Rwanda Knowledge Hub",
+intro: "Votre plateforme pour l'éducation, les opportunités et le savoir.",
+languageIntro: "Apprenez l'anglais, le kinyarwanda et le français.",
+explore: "Découvrez Nos Catégories",
+educationTitle: "Éducation",
+educationDesc: "Des ressources d'apprentissage pour les élèves et les enseignants au Rwanda.",
+nursery: "Éducation Préscolaire",
+nurseryDesc: "Leçons et activités pour les jeunes enfants.",
+primary: "Enseignement Primaire (P1–P6)",
+primaryDesc: "Leçons, exercices et examens.",
+secondary: "Enseignement Secondaire (S1–S6)",
+secondaryDesc: "Matériel d'apprentissage et exercices de révision.",
+teachers: "Ressources pour Enseignants",
+teachersDesc: "Fiches de préparation et matériel pédagogique.",
+examinations: "Examens",
+examinationsDesc: "Tests pratiques et sujets de révision.",
+languagesTitle: "Apprentissage des Langues",
+languagesDesc: "Améliorez votre anglais, kinyarwanda et français.",
+scholarshipsTitle: "Bourses d'Études",
+scholarshipsDesc: "Découvrez les possibilités de bourses et d'études.",
+jobsTitle: "Emplois et Carrières",
+jobsDesc: "Découvrez les offres d'emploi et les conseils professionnels.",
+technologyTitle: "Technologie",
+technologyDesc: "Apprenez les compétences numériques et la technologie.",
+generalTitle: "Culture Générale",
+generalDesc: "Découvrez des informations utiles sur le Rwanda et le monde.",
+footerText: "Le Savoir pour Tous"
+}
+
+};
+
+function changeLanguage(lang) {
+  const selected = translations[lang];
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (selected[key]) {
+      element.textContent = selected[key];
+    }
+  });
+
+  document.getElementById("tagline").textContent = selected.tagline;
+
+  document.querySelectorAll(".language button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+
+  localStorage.setItem("rkh-language", lang);
+}
+
+document.querySelectorAll(".language button").forEach(button => {
+  button.addEventListener("click", () => {
+    changeLanguage(button.dataset.lang);
+  });
+});
+
+const savedLanguage = localStorage.getItem("rkh-language") || "en";
+changeLanguage(savedLanguage);
+</script>
+
 </body>
-  </html>
+</html>
