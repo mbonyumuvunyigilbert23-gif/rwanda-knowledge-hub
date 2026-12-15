@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://ioyqufnmuvcjhatbpzht.supabase.co";
 
-const SUPABASE_KEY = "SHYIRAMO_PUBLISHABLE_KEY_YAWE";
+sb_publishable_eGvOvY2nO24-F3jaQYLhQA_4kYpV-ZS
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
