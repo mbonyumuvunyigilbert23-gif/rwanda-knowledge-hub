@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,16 +8,20 @@
 <meta name="description" content="Learning resources for students and teachers in Rwanda, from nursery school to secondary education.">
 <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body data-page-title="educationTitle">
+
 <header>
   <h1>Rwanda Knowledge Hub</h1>
   <p id="tagline">Learn, Discover and Grow</p>
 </header>
+
 <div class="language">
   <button class="active" data-lang="en">English</button>
   <button data-lang="rw">Ikinyarwanda</button>
   <button data-lang="fr">Français</button>
 </div>
+
 <nav>
   <a href="index.html" data-i18n="navHome">Home</a>
   <a href="education.html" data-i18n="navEducation" aria-current="page">Education</a>
@@ -26,49 +31,117 @@
   <a href="technology.html" data-i18n="navTechnology">Technology</a>
   <a href="general-knowledge.html" data-i18n="navGeneral">General Knowledge</a>
 </nav>
+
 <section class="hero">
   <h2 data-i18n="educationTitle">Education</h2>
-  <p class="page-intro" data-i18n="educationIntro">Learning resources for students and teachers in Rwanda, from nursery school to secondary education.</p>
+  <p class="page-intro" data-i18n="educationIntro">
+    Learning resources for students and teachers in Rwanda, from nursery school to secondary education.
+  </p>
   <a class="back-home" href="index.html" data-i18n="backHome">← Back to Home</a>
 </section>
+
 <main class="container">
+
   <h2 data-i18n="topicsHeading">What You Will Find Here</h2>
+
   <div class="grid">
+
     <section class="card">
       <h3 data-i18n="nursery">Nursery Education</h3>
       <p data-i18n="nurseryDesc">Lessons and activities for young children.</p>
     </section>
+
     <section class="card">
       <h3 data-i18n="primary">Primary Education (P1–P6)</h3>
       <p data-i18n="primaryDesc">Lessons, exercises and examinations.</p>
     </section>
+
     <section class="card">
       <h3 data-i18n="secondary">Secondary Education (S1–S6)</h3>
       <p data-i18n="secondaryDesc">Learning materials and revision exercises.</p>
     </section>
+
     <section class="card">
       <h3 data-i18n="teachers">Teachers' Resources</h3>
       <p data-i18n="teachersDesc">Lesson plans and teaching materials.</p>
     </section>
+
     <section class="card">
       <h3 data-i18n="examinations">Examinations</h3>
       <p data-i18n="examinationsDesc">Practice tests and revision papers.</p>
     </section>
+
   </div>
+
   <section class="articles-section">
     <h2>Articles and Learning Resources</h2>
     <div id="articles-list">Loading articles...</div>
   </section>
+
   <div class="page-actions">
     <a class="back-home" href="index.html" data-i18n="backHome">← Back to Home</a>
   </div>
+
 </main>
+
 <footer>
   <p>Rwanda Knowledge Hub</p>
   <p data-i18n="footerText">Knowledge for Everyone</p>
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script src="js/i18n.js"></script>
+
+<script>
+async function loadArticles() {
+  const list = document.getElementById("articles-list");
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("articles")
+      .select("title, excerpt, content, category")
+      .eq("status", "published")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      list.textContent = "Nta nyandiko iraboneka.";
+      return;
+    }
+
+    data.forEach(article => {
+      const card = document.createElement("section");
+      card.className = "card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = article.title;
+
+      const category = document.createElement("p");
+      category.textContent = article.category || "";
+
+      const excerpt = document.createElement("p");
+      excerpt.textContent = article.excerpt || "";
+
+      const content = document.createElement("p");
+      content.textContent = article.content || "";
+      content.style.whiteSpace = "pre-line";
+
+      card.append(heading, category, excerpt, content);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = "Habaye ikibazo mu gufungura inyandiko.";
+  }
+}
+
+loadArticles();
+</script>
+
 </body>
 </html>
